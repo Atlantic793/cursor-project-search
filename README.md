@@ -84,13 +84,6 @@ bash install.sh
 深入 GH-xx / 排除 WEB-xx / 需求改成…再搜
 ```
 
-## 与其它 Skill 的边界
-
-| 本 Skill 管 | 不管 |
-|-------------|------|
-| 全网类似技术调研（GitHub 为主） | 原理课、`LEARNING.md`（教学类 skill 管） |
-| 候选筛选、权威程度、借鉴点（对话交付） | 用时预估（进度类 skill 管） |
-
 ## 维护
 
 - 版本记录见 [CHANGELOG.md](./CHANGELOG.md)
