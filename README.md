@@ -1,4 +1,4 @@
-# project-search（Cursor Skill）
+# project-search（Agent Skill）
 
 开题或做计划前，帮你在**全网**找可借鉴的类似技术/项目/文章，以 **GitHub 开源仓库为主**，文档、论文、模型枢纽、博客、问答站按需补充。结果在对话里交付：链接 + 权威信号 + 可借鉴点，**不生成调研 Markdown 文件**。
 
@@ -10,25 +10,46 @@
 - **结构化汇报**：先结论再候选；稳定编号 `GH-xx` / `DOC-xx` / `PAPER-xx` / `HF-xx` / `WEB-xx`，方便你点名追问
 - **增量再搜**：`深入 xx-xx` / `排除 xx-xx` / `采纳 xx-xx` / `需求改成…再搜`，保留已做的决定
 
+## 兼容性
+
+遵循 [Agent Skills 开放标准](https://agentskills.io)，支持 Cursor、Claude Code、Codex、Gemini CLI 等遵守该标准的 agent，**同一个 `SKILL.md` 无需改动**。只有一处行为差异：
+
+- **Cursor**：`disable-model-invocation: true` 生效，仅显式口令 / `@project-search` 触发，agent 不会自动调用
+- **Claude Code / Codex 等**：忽略该字段，可能按描述自动触发；不想自动触发时用各 agent 自己的配置控制
+
+工具按平台自动适配：GitHub 搜索优先 `gh search repos`（已装 GitHub CLI 时），联网搜索用各平台自带工具（Cursor/Claude Code 的 WebSearch、Codex 的 web_search 等）。
+
 ## 安装
 
-> 需要 Cursor 2.4+。
+### 一键脚本
 
-把这个文件夹复制到 Cursor 的 skills 目录：
+```bash
+# macOS / Linux
+bash install.sh
 
-| 平台 | 全局路径 | 项目路径 |
-|------|----------|----------|
-| Windows | `%USERPROFILE%\.cursor\skills\project-search\` | `.cursor\skills\project-search\` |
-| macOS / Linux | `~/.cursor/skills/project-search/` | `.cursor/skills/project-search/` |
+# Windows（PowerShell）
+.\install.ps1
+```
+
+脚本会复制到当前用户的所有 skills 目录：`~/.cursor/skills`、`~/.claude/skills`、`~/.codex/skills`（在项目里运行还会装到 `.github/skills`）。
+
+### 手动复制
+
+| Agent | 全局路径 | 项目路径 |
+|-------|----------|----------|
+| Cursor | `~/.cursor/skills/project-search/` | `.cursor/skills/project-search/` |
+| Claude Code | `~/.claude/skills/project-search/` | `.claude/skills/project-search/` |
+| Codex | `~/.codex/skills/project-search/` | `.codex/skills/project-search/` |
+| GitHub Copilot | `~/.copilot/skills/project-search/` | `.github/skills/project-search/` |
 
 要求：
 
 - 文件夹名必须是 `project-search`，与 `SKILL.md` frontmatter 里的 `name` 一致
-- 本 Skill 设置了 `disable-model-invocation: true`：Agent **不会自动调用**，需要你显式触发（说口令或用 `@project-search`）
+- 需要网络访问 GitHub 等外部网站；有 `gh` CLI 时 GitHub 搜索更准，没有也不影响
 
 ## 用法
 
-在 Cursor 对话里说：
+在任意 agent 的对话里说：
 
 | 你说 | Skill 做什么 |
 |------|--------------|

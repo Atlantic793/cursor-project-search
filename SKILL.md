@@ -9,12 +9,31 @@ description: >-
   找类似项目, or asks to research related repos/articles before planning.
   Also treat legacy /project_imitate and @project-imitate as this skill.
   Do NOT use for teaching (project-learn) or time estimates (project-progress).
+license: MIT
+compatibility: >-
+  Requires network access to GitHub and general web sources, plus either the
+  GitHub CLI (gh) or web search capability. Works in any agent that follows the
+  Agent Skills open standard (Cursor, Claude Code, Codex, etc.).
+metadata:
+  author: Atlantic793
+  version: "0.2.0"
+  source: https://github.com/Atlantic793/cursor-project-search
 disable-model-invocation: true
 ---
 
 # Project Search（全网类似技术调研）
 
 开题或做计划前，帮你在**全网**找可借鉴的类似技术/项目/文章，以 **GitHub 开源仓库为主**，其它来源按需补充。在对话里给链接、靠谱信号、可借鉴点。不写业务代码、不 clone、不上课、**不生成调研用 Markdown 文件**。
+
+## 平台兼容
+
+遵循 [Agent Skills 开放标准](https://agentskills.io)，可在 Cursor、Claude Code、Codex、Gemini CLI 等遵守该标准的 agent 中使用，无需改文件。安装路径见仓库 README。
+
+各平台行为差异：
+
+- Cursor：`disable-model-invocation: true` 生效，仅显式口令/`@project-search` 触发
+- Claude Code / Codex 等：忽略该字段，可能自动触发；若不想自动触发，用各自的配置文件控制（如 Claude Code 的 `allowed-tools` 与权限设置）
+- 搜索工具按平台适配：Cursor/Claude Code 用 WebSearch，Codex 用 web_search，GitHub 部分优先 `gh search repos`（已装 GitHub CLI 时）
 
 ## 与其它 Skill 的边界
 
@@ -42,7 +61,8 @@ disable-model-invocation: true
 1. **听清要什么**（一两句）：交付物、技术偏好、必须有/不能有。已说清就直接搜。
 2. **定搜索轴**：任务类型 + 技术栈 + 关键机制；中英文至少各一轮。
 3. **联网搜（GitHub 优先，其它按需）**：
-   - **GitHub（主）**：`gh search repos`（能用就用）+ WebSearch；入选的读 README/简介
+   - **GitHub（主）**：优先用 `gh search repos`（若环境已装 GitHub CLI），没有 `gh` 就用环境自带的网页搜索工具搜 `site:github.com`；入选的读 README/简介
+   - **联网搜索**：用当前环境可用的搜索工具（Cursor/Claude Code 的 WebSearch、Codex 的 web_search 等）
    - **官方文档 / 标准站**：语言或框架文档、RFC 等（当需求偏 API/用法时）
    - **论文与预印本**：arXiv、OpenReview、Semantic Scholar 等（方法/模型类需求）
    - **模型与数据枢纽**：Hugging Face、Papers with Code（ML 相关时）
@@ -214,7 +234,7 @@ disable-model-invocation: true
 - 句式："不是 A，而是 B" → 直接写你要说的那句
 - 三段式硬开场："首先…其次…最后…" → 打散
 - 假例子："比如有一次…" → 优先本项目、用户刚提过的、或标"例子待补"
-- 空泛工具名 → 写具体名字（Cursor、GitHub、`gh` 等）
+- 空泛工具名 → 写具体名字（GitHub、`gh search`、`curl` 等）
 
 ### 鼓励怎么写
 
